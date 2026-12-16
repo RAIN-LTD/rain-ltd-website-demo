@@ -6,110 +6,73 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>Start a project — RAIN LTD</title>
-<meta name="description" content="Tell RAIN LTD where your business day gets stuck and get honest options with a starting price.">
-<meta name="theme-color" content="#f5ecd7">
+<meta name="description" content="Tell RAIN LTD about your business and the system you need. Starter systems from US$99, fixed price agreed before work begins.">
+<meta name="theme-color" content="#f7efdb">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header>
   <nav class="nav" aria-label="Main">
-    <a class="logo" href="index.html" aria-label="RAIN LTD home">
-      
-      RAIN LTD
-    </a>
+    <a class="logo" href="index.html" aria-label="RAIN LTD home">RAIN LTD</a>
     <div class="nav-links" id="nav-links">
-      <a href="index.html">Home</a>
-      <a href="services.html">Services</a>
-      <a href="work.html">Examples</a>
-      <a href="contact.html">Contact</a>
+      <a href="index.html">Home</a><a href="services.html">Services</a><a href="work.html">Examples</a><a href="contact.html">Contact</a>
       <a class="btn small" href="contact.html">Start a project</a>
     </div>
     <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
   </nav>
 </header>
-<main id="main">
-  <div class="page-hero"><div class="wrap">
-    <p class="kicker" data-enter style="--i:0">Start a project</p>
-    <h1 data-enter style="--i:1">Tell us where the day gets stuck.</h1>
-    <p class="lede" data-enter style="--i:2">A few honest lines beat a long brief. We reply with options and a starting price, usually within one working day.</p>
-  </div></div>
 
-  <section style="padding-top:48px">
-    <div class="wrap contact-grid">
-      <form id="project-form" novalidate class="reveal">
-        <div class="field"><label for="f-name">Your name</label>
-          <input id="f-name" name="name" type="text" autocomplete="name" required>
-          <p class="err">Please tell us your name.</p></div>
-        <div class="field"><label for="f-email">Email</label>
-          <input id="f-email" name="email" type="email" autocomplete="email" required>
-          <p class="err">That email does not look complete.</p></div>
-        <div class="field"><label for="f-business">Business name</label>
-          <input id="f-business" name="business" type="text" autocomplete="organization" required>
-          <p class="err">Please add your business name.</p></div>
-        <div class="field"><label for="f-type">What do you need?</label>
-          <select id="f-type" name="type">
-            <option>Appointments and bookings</option>
-            <option>Orders, stock and delivery</option>
-            <option>Dashboard or automation</option>
-            <option>A new product or MVP</option>
-            <option>Not sure yet</option>
-          </select></div>
-        <div class="field"><label for="f-budget">Budget you have in mind</label>
-          <select id="f-budget" name="budget">
-            <option>Around US$99 (Starter)</option>
-            <option>Around US$249 (Standard)</option>
-            <option>Around US$450 (Pro)</option>
-            <option>More than that</option>
-            <option>Help me work it out</option>
-          </select></div>
-        <div class="field"><label for="f-message">How does your day run now, and what goes wrong?</label>
-          <textarea id="f-message" name="message" required placeholder="For example: bookings come through WhatsApp, customers promise to come and do not show, and my front desk writes everything in a notebook."></textarea>
-          <p class="err">A sentence or two helps us reply with something useful.</p></div>
-        <button class="btn" type="submit">Send enquiry <span class="arr">→</span></button>
-        <p class="fineprint" id="form-note">Prefer plain email? Write to <a class="mail-link" href="mailto:kevin.carter@gragra.com.ng">kevin.carter@gragra.com.ng</a>.</p>
-      </form>
-      <aside class="side-card reveal" style="--i:1">
-        <h3>What happens next</h3>
-        <ol>
-          <li>We read your message and reply with questions if anything is unclear.</li>
-          <li>You get a written scope and a fixed starting price. No obligation to continue.</li>
-          <li>If it fits, we agree milestones and build the first version for you to try.</li>
-          <li>We launch it with your team and stay reachable for changes.</li>
-        </ol>
-        <p class="fineprint">Server hosting and other external services are charged separately at cost, and we confirm amounts before anything is switched on.</p>
-      </aside>
-    </div>
-  </section>
+<main id="main">
+<div class="page-hero"><div class="glow g2"></div><div class="glow g3"></div><div class="wrap">
+  <span class="tag" data-enter><i></i>Start a project</span>
+  <h1 data-enter style="--i:1;max-width:14em">Tell us where the day gets stuck</h1>
+  <p class="lede" data-enter style="--i:2">A few honest lines beat a long brief. We reply with options and a price, and you decide with no obligation.</p>
+</div></div>
+<section class="paper" style="padding-top:70px"><div class="wrap form-grid">
+  <form id="enquiry" novalidate>
+    <label>Your name<input name="name" required autocomplete="name" placeholder="e.g. Adaeze Okafor"></label>
+    <label>Email<input name="email" type="email" required autocomplete="email" placeholder="you@yourbusiness.com"></label>
+    <label>Your business<input name="business" required placeholder="e.g. Dental clinic, two chairs, Ikeja"></label>
+    <label>What do you need?
+      <select name="need">
+        <option>Appointments and bookings</option><option>Orders and stock</option>
+        <option>Dashboard or automation</option><option>New product build</option><option>Not sure yet</option>
+      </select></label>
+    <label>Budget you have in mind
+      <select name="budget">
+        <option>Starter, around US$99</option><option>Standard, around US$249</option>
+        <option>Pro, around US$450</option><option>Automation, from US$150</option>
+        <option>Smaller, tell us the figure below</option>
+      </select></label>
+    <label>What should work better?<textarea name="message" rows="5" required placeholder="Bookings come through WhatsApp and get lost. Customers book and do not show up..."></textarea></label>
+    <p class="err" id="form-err">Please fill in your name, a valid email, your business and a few lines about the problem.</p>
+    <button class="btn" type="submit">Send enquiry <span class="arr">→</span></button>
+    <p class="fineprint">This opens your email app addressed to kevin.carter@gragra.com.ng with everything filled in.</p>
+  </form>
+  <aside class="side reveal">
+    <h3>What happens next</h3>
+    <ol>
+      <li>We read your note and reply, usually within one working day.</li>
+      <li>You get a written scope and a fixed price. No surprises later.</li>
+      <li>We build in milestones you can open and try.</li>
+      <li>Launch, team walkthrough, and support when things change.</li>
+    </ol>
+    <p style="margin-top:20px;color:var(--muted)">Prefer email directly? <a href="mailto:kevin.carter@gragra.com.ng" style="font-weight:800;color:var(--accent2)">kevin.carter@gragra.com.ng</a></p>
+  </aside>
+</div></section>
 </main>
 <footer>
   <div class="wrap">
     <div class="foot-grid">
-      <div>
-        <a class="logo" href="index.html">RAIN LTD</a>
-        <p>Custom software for clinics, salons, restaurants, logistics firms, schools and growing businesses in Nigeria.</p>
-      </div>
-      <div><h4>Site</h4><ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="services.html">Services and prices</a></li>
-        <li><a href="work.html">System examples</a></li>
-        <li><a href="contact.html">Start a project</a></li>
-      </ul></div>
-      <div><h4>Systems</h4><ul>
-        <li><a href="work.html">Clinic appointments</a></li>
-        <li><a href="work.html">Salon bookings</a></li>
-        <li><a href="work.html">Restaurant orders</a></li>
-        <li><a href="work.html">Logistics and COD</a></li>
-      </ul></div>
-      <div><h4>Contact</h4><ul>
-        <li><a href="mailto:kevin.carter@gragra.com.ng">kevin.carter@gragra.com.ng</a></li>
-        <li><a href="contact.html">Project enquiry form</a></li>
-      </ul></div>
+      <div><a class="logo" href="index.html">RAIN LTD</a>
+      <p>Custom software for clinics, salons, restaurants, logistics firms, schools and growing businesses in Nigeria.</p></div>
+      <div><h4>Site</h4><ul><li><a href="index.html">Home</a></li><li><a href="services.html">Services and prices</a></li><li><a href="work.html">System examples</a></li><li><a href="contact.html">Start a project</a></li></ul></div>
+      <div><h4>Systems</h4><ul><li><a href="work.html">Clinic appointments</a></li><li><a href="work.html">Salon bookings</a></li><li><a href="work.html">Restaurant orders</a></li><li><a href="work.html">Logistics and COD</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="mailto:kevin.carter@gragra.com.ng">kevin.carter@gragra.com.ng</a></li><li><a href="contact.html">Project enquiry form</a></li></ul></div>
     </div>
-    <div class="foot-base">
-      <span>© <span id="year">2026</span> RAIN LTD. Custom software development.</span>
-      <span>Systems shown are examples. Yours is built around how your business runs.</span>
-    </div>
+    <div class="foot-base"><span>© <span id="year">2026</span> RAIN LTD. Custom software development.</span>
+    <span>Systems shown are examples. Yours is built around how your business runs.</span></div>
   </div>
 </footer>
 <script src="js/main.js"></script>
