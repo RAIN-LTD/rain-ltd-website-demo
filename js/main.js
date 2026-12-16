@@ -1,15 +1,13 @@
-// RAIN LTD site behaviour: entrance, nav state, mobile menu,
-// scroll reveal, work filters, contact form.
+// RAIN LTD site behaviour: nav, reveal, counters, filters, enquiry form.
 (function () {
   "use strict";
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Hero entrance (once, on load)
-  requestAnimationFrame(function () {
-    document.body.classList.add("loaded");
-  });
+  // Year
+  var y = document.getElementById("year");
+  if (y) y.textContent = new Date().getFullYear();
 
-  // Header background after scrolling past the fold top
+  // Header state on scroll
   var header = document.querySelector("header");
   function onScroll() {
     if (header) header.classList.toggle("scrolled", window.scrollY > 24);
@@ -17,112 +15,117 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
+  // Active nav link
+  var page = location.pathname.split("/").pop() || "index.html";
+  document.querySelectorAll(".nav-links a").forEach(function (a) {
+    if (a.getAttribute("href") === page && !a.classList.contains("btn")) a.classList.add("active");
+  });
+
   // Mobile menu
   var burger = document.querySelector(".burger");
-  var links = document.querySelector(".nav-links");
+  var links = document.getElementById("nav-links");
   if (burger && links) {
     burger.addEventListener("click", function () {
       var open = links.classList.toggle("open");
-      burger.classList.toggle("open", open);
-      burger.setAttribute("aria-expanded", String(open));
+      burger.setAttribute("aria-expanded", open ? "true" : "false");
     });
     links.addEventListener("click", function (e) {
-      if (e.target.closest("a")) {
+      if (e.target.tagName === "A") {
         links.classList.remove("open");
-        burger.classList.remove("open");
         burger.setAttribute("aria-expanded", "false");
       }
     });
   }
 
-  // Mark the current page in the nav
-  var page = location.pathname.split("/").pop() || "index.html";
-  document.querySelectorAll(".nav-links a").forEach(function (a) {
-    if (a.getAttribute("href") === page) a.classList.add("active");
-  });
-
-  // Scroll reveal with a gentle stagger inside each group
+  // Scroll reveal + bars
   var revealEls = document.querySelectorAll(".reveal");
+  function show(el) {
+    el.classList.add("in");
+    el.querySelectorAll(".bar i[data-w]").forEach(function (b) {
+      b.style.width = b.getAttribute("data-w") + "%";
+    });
+  }
+  document.querySelectorAll(".bar i[data-w]").forEach(function (b) { b.style.width = "0%"; });
   if (reduced || !("IntersectionObserver" in window)) {
-    revealEls.forEach(function (el) { el.classList.add("in"); });
+    revealEls.forEach(show);
   } else {
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("in");
-          io.unobserve(entry.target);
-        }
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { show(en.target); io.unobserve(en.target); }
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
     revealEls.forEach(function (el) { io.observe(el); });
   }
 
-  // Animated counters in the hero app frame
-  document.querySelectorAll("[data-count]").forEach(function (el) {
+  // Animated counters
+  function count(el) {
     var target = parseFloat(el.getAttribute("data-count"));
     var prefix = el.getAttribute("data-prefix") || "";
-    if (reduced) { el.textContent = prefix + target.toLocaleString("en-NG"); return; }
-    var start = null;
-    function tick(ts) {
-      if (!start) start = ts;
-      var p = Math.min((ts - start) / 1400, 1);
+    if (reduced) { el.textContent = prefix + target.toLocaleString("en-US"); return; }
+    var start = null, dur = 1400;
+    function step(t) {
+      if (!start) start = t;
+      var p = Math.min((t - start) / dur, 1);
       var eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = prefix + Math.round(target * eased).toLocaleString("en-NG");
-      if (p < 1) requestAnimationFrame(tick);
+      el.textContent = prefix + Math.round(target * eased).toLocaleString("en-US");
+      if (p < 1) requestAnimationFrame(step);
     }
-    setTimeout(function () { requestAnimationFrame(tick); }, 500);
-  });
+    requestAnimationFrame(step);
+  }
+  var counters = document.querySelectorAll("[data-count]");
+  if ("IntersectionObserver" in window && !reduced) {
+    var cio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { count(en.target); cio.unobserve(en.target); }
+      });
+    }, { threshold: 0.4 });
+    counters.forEach(function (el) { cio.observe(el); });
+  } else {
+    counters.forEach(count);
+  }
 
-  // Work page filters
-  var filters = document.querySelectorAll(".filter");
-  var cards = document.querySelectorAll(".work-card");
-  filters.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      filters.forEach(function (b) { b.classList.remove("on"); });
-      btn.classList.add("on");
-      var want = btn.getAttribute("data-filter");
+  // Example filters
+  var chips = document.querySelectorAll(".chip[data-filter]");
+  var cards = document.querySelectorAll(".card[data-cat]");
+  chips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      chips.forEach(function (c) { c.classList.remove("on"); });
+      chip.classList.add("on");
+      var f = chip.getAttribute("data-filter");
       cards.forEach(function (card) {
-        var show = want === "all" || card.getAttribute("data-kind") === want;
-        card.classList.toggle("hide", !show);
-        if (show) card.classList.add("in");
+        var showCard = f === "all" || card.getAttribute("data-cat").split(" ").indexOf(f) !== -1;
+        card.classList.toggle("hide", !showCard);
+        if (showCard) show(card);
       });
     });
   });
 
-  // Contact form: validate, then hand over to the visitor's mail app
-  var form = document.getElementById("project-form");
+  // Enquiry form -> mailto
+  var form = document.getElementById("enquiry");
   if (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var ok = true;
-      form.querySelectorAll("[required]").forEach(function (input) {
-        var field = input.closest(".field");
-        var valid = input.value.trim().length > 1;
-        if (input.type === "email") valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim());
-        if (field) field.classList.toggle("bad", !valid);
-        if (!valid) ok = false;
-      });
-      if (!ok) {
-        var firstBad = form.querySelector(".field.bad input, .field.bad textarea");
-        if (firstBad) firstBad.focus();
-        return;
-      }
-      var name = document.getElementById("f-name").value.trim();
-      var business = document.getElementById("f-business").value.trim();
-      var type = document.getElementById("f-type").value;
-      var budget = document.getElementById("f-budget").value;
-      var message = document.getElementById("f-message").value.trim();
-      var subject = "New project enquiry from " + business;
-      var body = "Name: " + name + "\nBusiness: " + business +
-        "\nWhat we need: " + type + "\nBudget: " + budget + "\n\n" + message;
+      var d = new FormData(form);
+      var name = (d.get("name") || "").trim();
+      var email = (d.get("email") || "").trim();
+      var business = (d.get("business") || "").trim();
+      var message = (d.get("message") || "").trim();
+      var err = document.getElementById("form-err");
+      var ok = name && business && message && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if (!ok) { if (err) err.style.display = "block"; return; }
+      if (err) err.style.display = "none";
+      var subject = "Project enquiry - " + business;
+      var body = [
+        "Name: " + name,
+        "Email: " + email,
+        "Business: " + business,
+        "Need: " + d.get("need"),
+        "Budget: " + d.get("budget"),
+        "",
+        message
+      ].join("\n");
       location.href = "mailto:kevin.carter@gragra.com.ng?subject=" +
         encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-      var note = document.getElementById("form-note");
-      if (note) note.textContent = "Your mail app should open with the message ready to send. If it does not, write to kevin.carter@gragra.com.ng directly.";
     });
   }
-
-  // Footer year
-  var year = document.getElementById("year");
-  if (year) year.textContent = String(new Date().getFullYear());
 })();
